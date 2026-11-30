@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10233f">
+<title>VAHID CMMS | سامانه مدیریت نگهداری و تعمیرات</title>
+<style>
+:root{--navy:#10233f;--navy2:#193b5d;--teal:#13a995;--bg:#f3f6fa;--line:#e2e8f0;--ink:#17263b;--muted:#718096;--red:#c94752;--amber:#b67b18;--green:#168568}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.7}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}aside{background:linear-gradient(180deg,var(--navy),#0b1a2e);color:#eaf1f8;padding:20px 14px}.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 26px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(140deg,#1bc5ae,#087d8d);display:grid;place-items:center;font-size:23px;font-weight:bold}.brand b{font-size:17px;display:block}.brand small{font-size:9px;color:#a8bed2;letter-spacing:1px}.nav-label{font-size:10px;color:#8da5bc;padding:10px 12px 5px}.nav button{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;color:#d4e0eb;text-align:right;padding:11px 13px;border-radius:10px;margin:3px 0;font-size:13px}.nav button.active,.nav button:hover{background:#ffffff19;color:white}.nav .ico{width:22px;text-align:center;font-size:16px}.sidefoot{margin:30px 6px 0;padding:12px;border:1px solid #ffffff24;border-radius:12px;color:#b9c9d8;font-size:10px}.main{min-width:0}.topbar{height:68px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 27px}.topbar strong{font-size:14px}.topmeta{font-size:11px;color:var(--muted)}.content{padding:25px;max-width:1500px;margin:auto}.page{display:block}.hidden{display:none!important}.head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}.head h1{font-size:21px;margin:0}.head p{font-size:12px;color:var(--muted);margin:3px 0}.btn{border:0;border-radius:9px;padding:10px 15px;background:var(--teal);color:white;font-size:12px;font-weight:bold}.btn:hover{filter:brightness(.96)}.btn.alt{background:#e8eef5;color:#2c4058}.btn.danger{background:#fff0f0;color:var(--red)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:16px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:16px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:25px;margin-top:4px;color:var(--navy)}.stat .sub{font-size:10px;color:var(--muted)}.two{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}.panel h3{font-size:14px;margin:0 0 12px}.quick{display:grid;grid-template-columns:1fr 1fr;gap:9px}.quick button{background:#f7fafc;border:1px solid var(--line);border-radius:10px;padding:13px;text-align:right;color:var(--ink);font-size:12px}.quick button span{display:block;font-size:19px}.toolbar{display:flex;gap:9px;align-items:center;margin-bottom:12px;flex-wrap:wrap}.search{border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:white;min-width:220px;font-size:12px}.tablewrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:13px}table{width:100%;border-collapse:collapse;min-width:650px;font-size:12px}th,td{text-align:right;padding:11px 13px;border-bottom:1px solid #edf1f5;white-space:nowrap}th{background:#f8fafc;color:#64748b;font-weight:bold}tr:last-child td{border-bottom:0}.badge{display:inline-block;padding:3px 8px;border-radius:20px;font-size:10px;background:#edf2f7;color:#526174}.badge.green{background:#e5f6ef;color:#137b60}.badge.amber{background:#fff4dc;color:#94620f}.badge.red{background:#ffeded;color:#b63c48}.empty{text-align:center;padding:28px;color:var(--muted);font-size:12px}.meter{height:8px;border-radius:10px;background:#edf2f7;overflow:hidden;margin:8px 0 12px}.meter i{display:block;height:100%;background:var(--teal);border-radius:10px}.modalback{position:fixed;inset:0;background:#07122599;display:grid;place-items:center;padding:15px;z-index:10}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:white;border-radius:16px;padding:22px;box-shadow:0 20px 70px #0003}.modal h2{font-size:17px;margin:0 0 15px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:bold;color:#536277}.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px;width:100%;background:white;color:var(--ink)}.field textarea{min-height:75px;resize:vertical}.modalactions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}.note{font-size:10px;color:var(--muted);margin-top:17px;padding:11px;border-radius:9px;background:#eef3f8}.toast{position:fixed;bottom:20px;left:20px;background:#122b47;color:white;padding:11px 16px;border-radius:9px;font-size:12px;z-index:20;box-shadow:0 5px 22px #0002}
+@media(max-width:900px){.app{grid-template-columns:75px minmax(0,1fr)}aside{padding:15px 7px}.brand{justify-content:center;padding:5px 0 22px}.brand>div:last-child,.nav-label,.nav button .txt,.sidefoot{display:none}.nav button{justify-content:center;padding:12px 4px}.nav .ico{font-size:18px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.topbar{height:60px;padding:0 13px}.topmeta{display:none}.content{padding:16px 10px}.head{align-items:flex-start;flex-direction:column}.two{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.search{min-width:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="brand"><div class="logo">V</div><div><b>VAHID CMMS</b><small>MAINTENANCE MANAGEMENT</small></div></div>
+ <div class="nav-label">منوی اصلی</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span><span class="txt">داشبورد</span></button>
+  <button data-page="assets"><span class="ico">🏭</span><span class="txt">شناسنامه تجهیزات</span></button>
+  <button data-page="pm"><span class="ico">🗓</span><span class="txt">برنامه PM</span></button>
+  <button data-page="work"><span class="ico">🔧</span><span class="txt">درخواست‌ها و دستورکارها</span></button>
+  <button data-page="parts"><span class="ico">📦</span><span class="txt">قطعات یدکی</span></button>
+  <button data-page="reports"><span class="ico">📊</span><span class="txt">گزارش‌ها و پشتیبان</span></button>
+ </nav>
+ <div class="sidefoot">نسخه اولیه قابل آزمایش<br>اطلاعات در همین مرورگر ذخیره می‌شود.</div>
+</aside>
+<main class="main">
+ <header class="topbar"><strong id="topTitle">داشبورد مدیریتی</strong><span class="topmeta">مدیر سیستم　|　نسخه MVP</span></header>
+ <div class="content">
+  <section class="page" id="dashboard">
+   <div class="head"><div><h1>داشبورد مدیریتی</h1><p>نمای کلی وضعیت نگهداری و تعمیرات کارخانه</p></div><button class="btn" data-add="asset">+ ثبت تجهیز جدید</button></div>
+   <div class="stats">
+    <div class="stat"><small>کل تجهیزات</small><strong id="statAssets">0</strong><span class="sub">دارایی‌های ثبت‌شده</span></div>
+    <div class="stat"><small>برنامه‌های PM</small><strong id="statPm">0</strong><span class="sub">فعالیت‌های تعریف‌شده</span></div>
+    <div class="stat"><small>دستورکارهای باز</small><strong id="statWork">0</strong><span class="sub">نیازمند پیگیری</span></div>
+    <div class="stat"><small>قطعات زیر حد سفارش</small><strong id="statLow">0</strong><span class="sub">نیازمند تأمین</span></div>
+   </div>
+   <div class="two">
+    <div class="panel"><h3>آخرین دستورکارها</h3><div id="recentWork"></div></div>
+    <div class="panel"><h3>دسترسی سریع</h3><div class="quick">
+     <button data-add="asset"><span>🏭</span>ثبت تجهیز</button><button data-add="pm"><span>🗓</span>تعریف PM</button>
+     <button data-add="work"><span>🔧</span>ثبت خرابی</button><button data-add="part"><span>📦</span>ثبت قطعه</button>
+    </div><p style="font-size:11px;color:#718096;margin:15px 0 4px">پیشرفت ثبت شناسنامه تجهیزات</p><div class="meter"><i id="assetMeter" style="width:0%"></i></div><small id="meterText" style="color:#718096;font-size:10px">هنوز تجهیزی ثبت نشده است.</small></div>
+   </div>
+  </section>
+  <section class="page hidden" id="assets">
+   <div class="head"><div><h1>شناسنامه تجهیزات</h1><p>ثبت کد، محل استقرار، مشخصات فنی و بحرانیّت</p></div><button class="btn" data-add="asset">+ افزودن تجهیز</button></div>
+   <div class="toolbar"><input class="search" id="assetSearch" placeholder="جستجو بر اساس کد، نام یا واحد..."></div>
+   <div class="tablewrap"><table><thead><tr><th>کد تجهیز</th><th>نام تجهیز</th><th>واحد</th><th>سازنده / مدل</th><th>بحرانیّت</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="assetRows"></tbody></table></div>
+  </section>
+  <section class="page hidden" id="pm">
+   <div class="head"><div><h1>برنامه نگهداری پیشگیرانه (PM)</h1><p>تعریف فعالیت، تناوب، موعد و مسئول اجرا</p></div><button class="btn" data-add="pm">+ تعریف برنامه PM</button></div>
+   <div class="tablewrap"><table><thead><tr><th>عنوان فعالیت</th><th>تجهیز</th><th>تناوب</th><th>تاریخ بعدی</th><th>مسئول</th><th>عملیات</th></tr></thead><tbody id="pmRows"></tbody></table></div>
+  </section>
+  <section class="page hidden" id="work">
+   <div class="head"><div><h1>درخواست خرابی و دستورکار</h1><p>ثبت، اولویت‌بندی و پیگیری فعالیت‌های تعمیراتی</p></div><button class="btn" data-add="work">+ ثبت دستورکار</button></div>
+   <div class="tablewrap"><table><thead><tr><th>شماره</th><th>شرح خرابی / کار</th><th>تجهیز</th><th>اولویت</th><th>مسئول</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="workRows"></tbody></table></div>
+  </section>
+  <section class="page hidden" id="parts">
+   <div class="head"><div><h1>مدیریت قطعات یدکی</h1><p>کنترل موجودی و نقطه سفارش</p></div><button class="btn" data-add="part">+ افزودن قطعه</button></div>
+   <div class="tablewrap"><table><thead><tr><th>کد قطعه</th><th>نام قطعه</th><th>موجودی</th><th>حداقل موجودی</th><th>واحد</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="partRows"></tbody></table></div>
+  </section>
+  <section class="page hidden" id="reports">
+   <div class="head"><div><h1>گزارش‌ها و پشتیبان</h1><p>خروجی اطلاعات ثبت‌شده در این مرورگر</p></div><button class="btn" id="backupBtn">دانلود پشتیبان JSON</button></div>
+   <div class="stats">
+    <div class="stat"><small>تجهیزات</small><strong id="repAssets">0</strong></div><div class="stat"><small>برنامه‌های PM</small><strong id="repPm">0</strong></div><div class="stat"><small>دستورکار تکمیل‌شده</small><strong id="repDone">0</strong></div><div class="stat"><small>دستورکار باز</small><strong id="repOpen">0</strong></div>
+   </div>
+   <div class="panel"><h3>شاخص‌های قابلیت اطمینان</h3><p style="font-size:12px;color:#718096">برای محاسبه معتبر MTBF و MTTR باید زمان شروع و پایان خرابی و مدت کارکرد تجهیز ثبت شود. این داده‌ها در مرحله بعدی توسعه اضافه می‌شوند؛ در این نسخه عدد تخمینی نمایش داده نمی‌شود.</p><button class="btn alt" id="csvBtn">خروجی تجهیزات CSV</button><button class="btn alt" id="restoreBtn" style="margin-right:7px">بازیابی پشتیبان JSON</button><input id="restoreFile" type="file" accept=".json,application/json" hidden></div>
+  </section>
+  <div class="note">محدودیت نسخه: این MVP برای آزمایش جریان کار است و هنوز ورود امن کاربران، پایگاه داده مرکزی، همگام‌سازی شبکه داخلی، ثبت رویدادهای ممیزی و پشتیبان‌گیری خودکار سرور ندارد. برای استفاده عملیاتی کارخانه باید این بخش‌ها پیاده‌سازی و آزمون شوند.</div>
+ </div>
+</main>
+</div>
+<div id="modalHost"></div><div id="toastHost"></div>
+<script>
+(function(){
+'use strict';
+const KEY='vahid_cmms_mvp_v2';
+const emptyDB=()=>({assets:[],pm:[],work:[],parts:[]});
+let db;
+try{db=JSON.parse(localStorage.getItem(KEY)||'null')||emptyDB()}catch(e){db=emptyDB()}
+const $=id=>document.getElementById(id);
+const titles={dashboard:'داشبورد مدیریتی',assets:'شناسنامه تجهیزات',pm:'برنامه PM',work:'درخواست‌ها و دستورکارها',parts:'قطعات یدکی',reports:'گزارش‌ها و پشتیبان'};
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function badge(t,c=''){return '<span class="badge '+c+'">'+esc(t)+'</span>'}
+function toast(msg){$('toastHost').innerHTML='<div class="toast">'+esc(msg)+'</div>';setTimeout(()=>$('toastHost').innerHTML='',2600)}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));renderAll();toast('اطلاعات با موفقیت ذخیره شد.')}catch(e){toast('فضای ذخیره‌سازی مرورگر کافی نیست.')}}
+function showPage(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('topTitle').textContent=titles[page]||'VAHID CMMS'}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>openModal(b.dataset.add)));
+$('assetSearch').addEventListener('input',renderAssets);
+function renderDashboard(){
+$('statAssets').textContent=db.assets.length;$('statPm').textContent=db.pm.length;$('statWork').textContent=db.work.filter(x=>x.status!=='انجام‌شده').length;$('statLow').textContent=db.parts.filter(x=>Number(x.qty)<=Number(x.min)).length;
+const recent=db.work.slice(-5).reverse();
+$('recentWork').innerHTML=recent.length?'<div class="tablewrap"><table><thead><tr><th>شرح</th><th>تجهیز</th><th>وضعیت</th></tr></thead><tbody>'+recent.map(x=>'<tr><td>'+esc(x.title)+'</td><td>'+esc(x.asset)+'</td><td>'+badge(x.status,x.status==='انجام‌شده'?'green':'amber')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">هنوز دستورکاری ثبت نشده است.</div>';
+const pct=Math.min(100,db.assets.length*10);$('assetMeter').style.width=pct+'%';$('meterText').textContent=db.assets.length?db.assets.length+' تجهیز ثبت شده است.':'هنوز تجهیزی ثبت نشده است.';
+}
+function renderAssets(){
+const q=$('assetSearch').value.toLowerCase();const rows=db.assets.map((x,i)=>({...x,_i:i})).filter(x=>(x.name+x.code+x.unit+x.maker).toLowerCase().includes(q));
+$('assetRows').innerHTML=rows.length?rows.map(x=>'<tr><td>'+esc(x.code)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.unit)+'</td><td>'+esc(x.maker||'-')+'</td><td>'+badge(x.critical,x.critical==='A'?'red':x.critical==='B'?'amber':'')+'</td><td>'+badge(x.status||'فعال','green')+'</td><td><button class="btn danger" data-delete="assets" data-index="'+x._i+'">حذف</button></td></tr>').join(''):'<tr><td colspan="7" class="empty">تجهیزی ثبت نشده است.</td></tr>';
+}
+function renderPm(){$('pmRows').innerHTML=db.pm.length?db.pm.map((x,i)=>'<tr><td>'+esc(x.title)+'</td><td>'+esc(x.asset)+'</td><td>'+esc(x.freq)+'</td><td>'+esc(x.date||'-')+'</td><td>'+esc(x.owner||'-')+'</td><td><button class="btn danger" data-delete="pm" data-index="'+i+'">حذف</button></td></tr>').join(''):'<tr><td colspan="6" class="empty">برنامه PM ثبت نشده است.</td></tr>'}
+function renderWork(){$('workRows').innerHTML=db.work.length?db.work.map((x,i)=>'<tr><td>WO-'+String(i+1).padStart(4,'0')+'</td><td>'+esc(x.title)+'</td><td>'+esc(x.asset)+'</td><td>'+badge(x.priority,x.priority==='فوری'?'red':x.priority==='بالا'?'amber':'')+'</td><td>'+esc(x.owner||'-')+'</td><td>'+badge(x.status,x.status==='انجام‌شده'?'green':'amber')+'</td><td><button class="btn alt" data-toggle-work="'+i+'">تغییر وضعیت</button></td></tr>').join(''):'<tr><td colspan="7" class="empty">دستورکاری ثبت نشده است.</td></tr>'}
+function renderParts(){$('partRows').innerHTML=db.parts.length?db.parts.map((x,i)=>'<tr><td>'+esc(x.code)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.qty)+'</td><td>'+esc(x.min)+'</td><td>'+esc(x.unit)+'</td><td>'+badge(Number(x.qty)<=Number(x.min)?'نیازمند سفارش':'موجود',Number(x.qty)<=Number(x.min)?'red':'green')+'</td><td><button class="btn danger" data-delete="parts" data-index="'+i+'">حذف</button></td></tr>').join(''):'<tr><td colspan="7" class="empty">قطعه‌ای ثبت نشده است.</td></tr>'}
+function renderReports(){$('repAssets').textContent=db.assets.length;$('repPm').textContent=db.pm.length;$('repDone').textContent=db.work.filter(x=>x.status==='انجام‌شده').length;$('repOpen').textContent=db.work.filter(x=>x.status!=='انجام‌شده').length}
+function renderAll(){renderDashboard();renderAssets();renderPm();renderWork();renderParts();renderReports()}
+document.addEventListener('click',e=>{
+ const del=e.target.closest('[data-delete]');if(del){const t=del.dataset.delete,i=Number(del.dataset.index);if(confirm('این مورد حذف شود؟')){db[t].splice(i,1);persist()}return}
+ const toggle=e.target.closest('[data-toggle-work]');if(toggle){const i=Number(toggle.dataset.toggleWork);db.work[i].status=db.work[i].status==='انجام‌شده'?'در انتظار اجرا':'انجام‌شده';persist()}
+});
+const forms={
+asset:{title:'ثبت شناسنامه تجهیز',fields:[['code','کد تجهیز','text',true],['name','نام تجهیز','text',true],['unit','واحد / محل استقرار','text',false],['maker','سازنده / مدل','text',false],['critical','سطح بحرانیّت','select',['A','B','C']]]},
+pm:{title:'تعریف برنامه PM',fields:[['title','عنوان فعالیت','text',true],['asset','تجهیز مرتبط','asset',true],['freq','تناوب','select',['روزانه','هفتگی','ماهانه','فصلی','سالانه']],['date','تاریخ بعدی','date',false],['owner','مسئول اجرا','text',false]]},
+work:{title:'ثبت درخواست / دستورکار',fields:[['title','شرح خرابی یا کار','text',true],['asset','تجهیز مرتبط','asset',true],['priority','اولویت','select',['عادی','بالا','فوری']],['owner','مسئول پیگیری','text',false]]},
+part:{title:'ثبت قطعه یدکی',fields:[['code','کد قطعه','text',true],['name','نام قطعه','text',true],['qty','موجودی فعلی','number',true],['min','حداقل موجودی','number',true],['unit','واحد شمارش','text',false]]}
+};
+function openModal(type){
+ const cfg=forms[type];let html='<div class="modalback" id="modalBack"><div class="modal"><h2>'+cfg.title+'</h2><form id="dataForm"><div class="fields">';
+ cfg.fields.forEach(([id,label,kind,extra])=>{
+  html+='<div class="field '+(id==='title'?'full':'')+'"><label>'+label+'</label>';
+  if(kind==='select')html+='<select name="'+id+'">'+extra.map(v=>'<option>'+v+'</option>').join('')+'</select>';
+  else if(kind==='asset')html+='<select name="'+id+'" '+(extra?'required':'')+'>'+(db.assets.length?db.assets.map(a=>'<option>'+esc(a.name+' ('+a.code+')')+'</option>').join(''):'<option value="">ابتدا یک تجهیز ثبت کنید</option>')+'</select>';
+  else html+='<input name="'+id+'" type="'+kind+'" '+(extra?'required':'')+' '+(kind==='number'?'min="0" step="any"':'')+'>';
+  html+='</div>';
+ });
+ html+='</div><div class="modalactions"><button type="button" class="btn alt" id="cancelModal">انصراف</button><button type="submit" class="btn">ذخیره اطلاعات</button></div></form></div></div>';
+ $('modalHost').innerHTML=html;$('cancelModal').onclick=closeModal;
+ $('dataForm').onsubmit=e=>{e.preventDefault();const obj=Object.fromEntries(new FormData(e.target).entries());if(type==='asset')db.assets.push({...obj,status:'فعال'});if(type==='pm')db.pm.push(obj);if(type==='work')db.work.push({...obj,status:'در انتظار اجرا'});if(type==='part')db.parts.push(obj);closeModal();persist()};
+}
+function closeModal(){$('modalHost').innerHTML=''}
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function backup(){download(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),'vahid-cmms-backup.json')}
+function csv(){const rows=[['کد تجهیز','نام تجهیز','واحد','سازنده','بحرانیّت','وضعیت'],...db.assets.map(x=>[x.code,x.name,x.unit,x.maker,x.critical,x.status])];const data='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download(new Blob([data],{type:'text/csv;charset=utf-8'}),'vahid-cmms-assets.csv')}
+$('backupBtn').onclick=backup;$('csvBtn').onclick=csv;
+$('restoreBtn').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d||!Array.isArray(d.assets)||!Array.isArray(d.pm)||!Array.isArray(d.work)||!Array.isArray(d.parts))throw Error('invalid');if(confirm('اطلاعات فعلی با اطلاعات فایل پشتیبان جایگزین شود؟')){db=d;persist();toast('بازیابی انجام شد.')}}catch(err){alert('فایل پشتیبان معتبر نیست.')}e.target.value=''};
+renderAll();
+})();
+</script>
+</body></html>
