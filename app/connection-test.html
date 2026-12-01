@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -34,8 +35,8 @@ button:disabled{opacity:.6}
 </main>
 
 <script>
-const URL='https://orztjgdcolquzxgchcgo.supabase.co';
-const KEY='sb_publishable_ou-UzWp06XvSVpaFOLjtHQ_WDdGlr9s';
+const SUPABASE_URL='https://orztjgdcolquzxgchcgo.supabase.co';
+const SUPABASE_KEY='sb_publishable_ou-UzWp06XvSVpaFOLjtHQ_WDdGlr9s';
 
 const out=document.getElementById('out');
 const btn=document.getElementById('go');
@@ -80,7 +81,7 @@ document.getElementById('login').addEventListener('submit',async function(e){
  show('در حال بررسی ورود و اتصال به پایگاه داده...');
 
  try{
-  const client=window.supabase.createClient(URL,KEY);
+  const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
   const {data:auth,error:authError}=await client.auth.signInWithPassword({
    email:document.getElementById('email').value.trim(),
