@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -7,53 +6,116 @@
 <title>آزمایش اتصال VAHID CMMS</title>
 <style>
 body{font-family:Tahoma,Arial;background:#f2f5f9;color:#17263b;padding:18px;line-height:1.8}
-main{max-width:620px;margin:25px auto;background:white;padding:22px;border-radius:16px}
+main{max-width:620px;margin:25px auto;background:#fff;padding:22px;border-radius:16px}
 label{display:block;margin:12px 0 5px}
 input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #ccd5e0;border-radius:8px;font:inherit}
-button{background:#13a995;color:white;border:0;border-radius:8px;padding:12px 18px;font:inherit;margin-top:14px}
-#out{white-space:pre-wrap;background:#eef3f8;padding:13px;margin-top:18px;overflow-wrap:anywhere}
+button{background:#13a995;color:#fff;border:0;border-radius:8px;padding:12px 18px;font:inherit;margin-top:14px}
+button:disabled{opacity:.6}
+#out{white-space:pre-wrap;background:#eef3f8;padding:13px;margin-top:18px;overflow-wrap:anywhere;min-height:40px}
 </style>
 </head>
 <body>
 <main>
 <h2>آزمایش اتصال VAHID CMMS</h2>
-<p>این صفحه فقط ورود و خواندن آزمایشی اطلاعات را بررسی می‌کند.</p>
+<p>ورود و اتصال به پایگاه داده را آزمایش می‌کنیم.</p>
+
 <form id="login">
 <label>ایمیل</label>
 <input id="email" type="email" value="telsell@yahoo.com" required>
+
 <label>رمز عبور Supabase</label>
 <input id="password" type="password" required>
+
 <button id="go" type="submit">ورود و آزمایش اتصال</button>
 </form>
-<div id="out">آماده آزمایش</div>
-<p>فقط از Publishable key استفاده شده است. رمز عبور را در اختیار هیچ‌کس قرار ندهید.</p>
+
+<div id="out">صفحه در حال آماده‌سازی است...</div>
+<p>رمز عبور خود را در اختیار هیچ‌کس قرار ندهید.</p>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 const URL='https://orztjgdcolquzxgchcgo.supabase.co';
 const KEY='sb_publishable_ou-UzWp06XvSVpaFOLjtHQ_WDdGlr9s';
-const client=supabase.createClient(URL,KEY);
+
 const out=document.getElementById('out');
 const btn=document.getElementById('go');
 
-document.getElementById('login').addEventListener('submit',async e=>{
+function show(message){
+ out.textContent=message;
+}
+
+window.addEventListener('error',function(e){
+ show('خطای صفحه: '+e.message);
+});
+
+window.addEventListener('unhandledrejection',function(e){
+ show('خطای اتصال: '+(e.reason?.message||String(e.reason)));
+});
+
+let ready=false;
+
+const script=document.createElement('script');
+script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+
+script.onload=function(){
+ ready=!!(window.supabase&&window.supabase.createClient);
+ show(ready?'کتابخانه آماده است. ایمیل و رمز را وارد کن.':'کتابخانه اتصال آماده نیست.');
+};
+
+script.onerror=function(){
+ show('بارگذاری کتابخانه ناموفق بود. اینترنت یا VPN را بررسی کن.');
+};
+
+document.head.appendChild(script);
+
+document.getElementById('login').addEventListener('submit',async function(e){
  e.preventDefault();
+
+ if(!ready){
+  show('کتابخانه هنوز آماده نیست. چند ثانیه صبر کن و دوباره امتحان کن.');
+  return;
+ }
+
  btn.disabled=true;
- out.textContent='در حال اتصال...';
+ show('در حال بررسی ورود و اتصال به پایگاه داده...');
+
  try{
+  const client=window.supabase.createClient(URL,KEY);
+
   const {data:auth,error:authError}=await client.auth.signInWithPassword({
    email:document.getElementById('email').value.trim(),
    password:document.getElementById('password').value
   });
-  if(authError)throw authError;
-  let lines=['ورود موفق بود. شناسه: '+auth.user.id,''];
-  for(const table of ['profiles','assets','pm_plans','work_orders','maintenance_logs']){
+
+  if(authError) throw authError;
+
+  let lines=[
+   'ورود موفق بود!',
+   'شناسه کاربر: '+auth.user.id,
+   ''
+  ];
+
+  for(const table of [
+   'profiles',
+   'assets',
+   'pm_plans',
+   'work_orders',
+   'maintenance_logs'
+  ]){
    const {data,error}=await client.from(table).select('*').limit(3);
-   lines.push(table+': '+(error?'خطا: '+error.message:'خواندن موفق؛ تعداد: '+data.length));
+
+   lines.push(
+    table+': '+(
+     error?'خطا: '+error.message:
+     'خواندن موفق؛ تعداد: '+data.length
+    )
+   );
   }
-  out.textContent=lines.join('\n');
+
+  show(lines.join('\n'));
+
  }catch(err){
-  out.textContent='خطا: '+(err.message||String(err));
+  show('خطا: '+(err.message||String(err)));
  }finally{
   btn.disabled=false;
  }
