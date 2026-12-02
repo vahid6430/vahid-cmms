@@ -113,6 +113,114 @@ $('fmeaAdd').onclick=()=>{let h='<div class="modalback"><div class="modal"><h2>�
 $('calAdd').onclick=()=>{let h='<div class="modalback"><div class="modal"><h2>ثبت ابزار کالیبراسیون</h2><form id="cForm"><div class="fields"><div class="field"><label>نام ابزار/تجهیز</label><input name="name" required></div><div class="field"><label>کد</label><input name="code"></div><div class="field"><label>واحد</label><input name="unit"></div><div class="field"><label>آخرین کالیبراسیون</label><input name="last" type="date"></div><div class="field"><label>موعد بعدی</label><input name="next" type="date" required></div></div><div class="actions"><button type="button" class="btn alt" id="mclose">انصراف</button><button class="btn">ذخیره</button></div></form></div></div>';$('modalHost').innerHTML=h;$('mclose').onclick=()=>$('modalHost').innerHTML='';$('cForm').onsubmit=e=>{e.preventDefault();db.calibration.push(Object.fromEntries(new FormData(e.target).entries()));$('modalHost').innerHTML='';persist()}}
 
 render();
+      
+// ===== اتصال ورود و دریافت اطلاعات VAHID CMMS =====
+
+const SUPABASE_URL = 'https://orztjgdcolquzxgchcgo.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_ou-UzWp06XvSVpaFOLjtHQ_WDdGlr9s';
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// ساخت صفحه ورود
+const loginBox = document.createElement('div');
+loginBox.id = 'vahidLogin';
+loginBox.style.cssText =
+  'position:fixed;inset:0;background:#f3f6fa;z-index:9999;display:grid;place-items:center;padding:18px;font-family:Tahoma';
+
+loginBox.innerHTML = `
+<div style="background:white;padding:25px;border-radius:15px;width:100%;max-width:420px">
+<h2>ورود به VAHID CMMS</h2>
+<p>برای ورود، اطلاعات حساب خود را وارد کنید.</p>
+<form id="vahidLoginForm">
+<label>ایمیل</label>
+<input id="vahidEmail" type="email" required
+style="width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px">
+<label>رمز عبور</label>
+<input id="vahidPassword" type="password" required
+style="width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px">
+<button id="vahidLoginButton" type="submit"
+style="width:100%;padding:12px;background:#13a995;color:white;border:0;border-radius:8px;margin-top:12px">
+ورود
+</button>
+</form>
+<div id="vahidLoginMessage" style="margin-top:15px;font-size:12px;white-space:pre-wrap"></div>
+</div>`;
+
+document.body.appendChild(loginBox);
+
+const loginForm = document.getElementById('vahidLoginForm');
+const loginMessage = document.getElementById('vahidLoginMessage');
+const loginButton = document.getElementById('vahidLoginButton');
+
+async function loadVahidAssets() {
+  const { data, error } = await supabaseClient
+    .from('assets')
+    .select('*');
+
+  if (error) throw error;
+
+  const remoteAssets = (data || []).map(a => ({
+    remoteId: a.id,
+    code: a.asset_code,
+    name: a.name,
+    unit: a.location || '',
+    maker: [a.manufacturer, a.model].filter(Boolean).join(' / '),
+    critical: a.criticality === 'critical' ? 'A' :
+              a.criticality === 'high' ? 'B' : 'C',
+    status: a.status === 'active' ? 'فعال' :
+            a.status === 'under_repair' ? 'در حال تعمیر' : 'غیرفعال'
+  }));
+
+  remoteAssets.forEach(a => {
+    const index = db.assets.findIndex(x => x.code === a.code);
+    if (index >= 0) db.assets[index] = a;
+    else db.assets.push(a);
+  });
+
+  localStorage.setItem(KEY, JSON.stringify(db));
+  render();
+}
+
+loginForm.addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  loginButton.disabled = true;
+  loginMessage.style.color = '#52657a';
+  loginMessage.textContent = 'در حال بررسی ورود...';
+
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email: document.getElementById('vahidEmail').value.trim(),
+      password: document.getElementById('vahidPassword').value
+    });
+
+    if (error) throw error;
+
+    loginMessage.textContent = 'ورود موفق بود. در حال دریافت تجهیزات...';
+
+    await loadVahidAssets();
+
+    loginMessage.textContent = 'اتصال موفق شد. تجهیزات دریافت شدند.';
+    loginMessage.style.color = '#168568';
+
+    setTimeout(() => {
+      loginBox.remove();
+      toast('ورود موفق؛ اطلاعات تجهیزات دریافت شد.');
+    }, 1000);
+
+  } catch (error) {
+    loginMessage.style.color = '#c94752';
+    loginMessage.textContent = 'خطا: ' + error.message;
+  } finally {
+    loginButton.disabled = false;
+  }
+});
+
+// ===== پایان اتصال ورود =====
+
 })();
 </script>
 </body></html>
